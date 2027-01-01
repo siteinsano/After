@@ -1,73 +1,321 @@
-<!-- PARTE 1/3 — index.html -->
-<!-- Crie um arquivo chamado index.html no GitHub -->
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>After</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
+:root{
+ --roxo:#7654a5;
+ --roxo2:#55377e;
+ --lilas:#f1ebf8;
+ --amarelo:#f1d46b;
+ --linha:#ece8ef;
+ --fundo:#faf9fb;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#faf9fb;color:#292431;font-family:Arial,sans-serif}
-:root{--roxo:#7654a5;--roxo2:#55377e;--lilas:#f1ebf8;--amarelo:#f1d46b;--linha:#ece8ef}
+body{
+ margin:0;
+ background:var(--fundo);
+ color:#292431;
+ font-family:Arial,sans-serif;
+}
 button,input{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
-.logo{font-family:Georgia,serif;font-size:34px;font-weight:bold;color:var(--roxo2)}
-.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.login-box{background:white;border:1px solid var(--linha);border-radius:12px;padding:30px;width:100%;max-width:360px;text-align:center}
-.login-box input{width:100%;padding:13px;margin:7px 0;border:1px solid var(--linha);border-radius:7px}
-.primary{background:var(--roxo);color:white;border:0;padding:12px;border-radius:7px;width:100%;margin-top:10px}
+.logo{
+ font-family:Georgia,serif;
+ font-size:34px;
+ font-weight:bold;
+ color:var(--roxo2);
+}
+.login{
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+}
+.login-box{
+ background:white;
+ border:1px solid var(--linha);
+ border-radius:12px;
+ padding:30px;
+ width:100%;
+ max-width:360px;
+ text-align:center;
+}
+.login-box input{
+ width:100%;
+ padding:13px;
+ margin:7px 0;
+ border:1px solid var(--linha);
+ border-radius:7px;
+}
+.primary{
+ background:var(--roxo);
+ color:white;
+ border:0;
+ padding:12px;
+ border-radius:7px;
+ width:100%;
+ margin-top:10px;
+}
 .error{color:#bd4242;font-size:13px;margin-top:10px}
-header{height:58px;background:white;border-bottom:1px solid var(--linha);position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:0 17px}
+header{
+ height:58px;
+ background:white;
+ border-bottom:1px solid var(--linha);
+ position:sticky;
+ top:0;
+ z-index:5;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 17px;
+}
 header .logo{font-size:28px}
-main{max-width:620px;margin:auto;padding-bottom:75px}
+main{
+ max-width:620px;
+ margin:auto;
+ padding-bottom:75px;
+}
 .screen{display:none}
 .screen.active{display:block}
-.stories{display:flex;gap:13px;overflow:auto;background:white;padding:13px;border-bottom:1px solid var(--linha)}
-.story{text-align:center;font-size:11px;min-width:60px}
-.story img{width:55px;height:55px;border-radius:50%;object-fit:cover;padding:2px;border:2px solid var(--roxo)}
-.post{background:white;margin:10px 0;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
-.post-head{display:flex;align-items:center;gap:10px;padding:12px}
-.avatar{width:38px;height:38px;border-radius:50%;object-fit:cover;background:var(--lilas)}
+.stories{
+ display:flex;
+ gap:13px;
+ overflow:auto;
+ background:white;
+ padding:13px;
+ border-bottom:1px solid var(--linha);
+}
+.story{
+ text-align:center;
+ font-size:11px;
+ min-width:60px;
+}
+.story img{
+ width:55px;
+ height:55px;
+ border-radius:50%;
+ object-fit:cover;
+ padding:2px;
+ border:2px solid var(--roxo);
+}
+.post{
+ background:white;
+ margin:10px 0;
+ border-top:1px solid var(--linha);
+ border-bottom:1px solid var(--linha);
+}
+.post-head{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:12px;
+}
+.avatar{
+ width:38px;
+ height:38px;
+ border-radius:50%;
+ object-fit:cover;
+ background:var(--lilas);
+}
 .username{font-weight:bold;font-size:13px}
-.post-photo{width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--lilas);display:block}
+.post-photo{
+ width:100%;
+ aspect-ratio:1/1;
+ object-fit:cover;
+ background:var(--lilas);
+ display:block;
+}
 .post-actions{padding:10px 13px;font-size:22px}
 .post-likes,.post-caption{padding:0 13px 6px;font-size:13px}
 .post-date{padding:5px 13px 12px;color:#999;font-size:10px}
-nav{position:fixed;bottom:0;left:0;right:0;height:60px;background:white;border-top:1px solid var(--linha);display:flex;justify-content:center;z-index:8}
-nav button{width:25%;max-width:155px;border:0;background:white;color:#777;font-size:22px}
+nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ height:60px;
+ background:white;
+ border-top:1px solid var(--linha);
+ display:flex;
+ justify-content:center;
+ z-index:8;
+}
+nav button{
+ width:25%;
+ max-width:155px;
+ border:0;
+ background:white;
+ color:#777;
+ font-size:22px;
+}
 nav button.active{color:var(--roxo2)}
 nav span{display:block;font-size:10px}
 .section-title{font-size:20px;font-weight:bold;padding:18px 15px}
 .profile-head{background:white;padding:20px 15px}
 .profile-top{display:flex;align-items:center;gap:15px}
-.profile-top img{width:78px;height:78px;border-radius:50%;object-fit:cover;background:var(--lilas)}
-.stats{display:flex;justify-content:space-around;text-align:center;margin-top:20px}
+.profile-top img{
+ width:78px;
+ height:78px;
+ border-radius:50%;
+ object-fit:cover;
+ background:var(--lilas);
+}
+.stats{
+ display:flex;
+ justify-content:space-around;
+ text-align:center;
+ margin-top:20px;
+}
 .stats b{display:block;font-size:17px}
 .stats small{color:#777}
 .bio{font-size:13px;margin-top:12px}
-.profile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
-.profile-grid img{width:100%;aspect-ratio:1;object-fit:cover;background:var(--lilas)}
-.row{display:flex;align-items:center;gap:12px;padding:13px 15px;background:white;border-bottom:1px solid var(--linha);cursor:pointer}
-.row img{width:45px;height:45px;border-radius:50%;object-fit:cover;background:var(--lilas)}
+.profile-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:2px;
+}
+.profile-grid img{
+ width:100%;
+ aspect-ratio:1;
+ object-fit:cover;
+ background:var(--lilas);
+ cursor:pointer;
+}
+.row{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:13px 15px;
+ background:white;
+ border-bottom:1px solid var(--linha);
+ cursor:pointer;
+}
+.row img{
+ width:45px;
+ height:45px;
+ border-radius:50%;
+ object-fit:cover;
+ background:var(--lilas);
+}
 .row-info{flex:1}
 .muted{font-size:12px;color:#888}
 .unread{background:#f4eff9;font-weight:bold}
-.chat{position:fixed;inset:58px 0 60px;background:#faf9fb;z-index:6;display:none;flex-direction:column;max-width:620px;margin:auto;width:100%}
+.chat{
+ position:fixed;
+ inset:58px 0 60px;
+ background:var(--fundo);
+ z-index:6;
+ display:none;
+ flex-direction:column;
+ max-width:620px;
+ margin:auto;
+ width:100%;
+}
 .chat.open{display:flex}
-.chat-head{background:white;padding:12px;display:flex;align-items:center;gap:10px}
+.chat-head{
+ background:white;
+ padding:12px;
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
+.chat-head button{
+ border:0;
+ background:none;
+ font-size:25px;
+}
 .chat-messages{flex:1;overflow:auto;padding:12px}
-.bubble{background:#eee9f4;border-radius:14px;padding:10px 12px;margin:7px 0;width:fit-content;max-width:85%;font-size:13px}
-.bubble.mine{background:var(--roxo);color:white;margin-left:auto}
-.composer{display:flex;background:white;padding:10px;gap:8px}
-.composer input{flex:1;min-width:0;border:0;background:#f2eff5;border-radius:20px;padding:11px}
-.composer button{border:0;background:none;color:var(--roxo);font-weight:bold}
-.search{width:calc(100% - 30px);margin:0 15px 12px;padding:12px;border:0;border-radius:8px;background:#f0edf3}
-@media(min-width:700px){main{border-left:1px solid var(--linha);border-right:1px solid var(--linha)}}
+.bubble{
+ background:#eee9f4;
+ border-radius:14px;
+ padding:10px 12px;
+ margin:7px 0;
+ width:fit-content;
+ max-width:85%;
+ font-size:13px;
+ overflow-wrap:anywhere;
+}
+.bubble.mine{
+ background:var(--roxo);
+ color:white;
+ margin-left:auto;
+}
+.composer{
+ display:flex;
+ background:white;
+ padding:10px;
+ gap:8px;
+}
+.composer input{
+ flex:1;
+ min-width:0;
+ border:0;
+ background:#f2eff5;
+ border-radius:20px;
+ padding:11px;
+}
+.composer button{
+ border:0;
+ background:none;
+ color:var(--roxo);
+ font-weight:bold;
+}
+.search{
+ width:calc(100% - 30px);
+ margin:0 15px 12px;
+ padding:12px;
+ border:0;
+ border-radius:8px;
+ background:#f0edf3;
+}
+.post-detail{
+ position:fixed;
+ inset:0;
+ z-index:20;
+ background:#000c;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:15px;
+}
+.post-detail.open{display:flex}
+.detail-box{
+ background:white;
+ width:100%;
+ max-width:500px;
+ border-radius:10px;
+ overflow:hidden;
+}
+.detail-box img{
+ width:100%;
+ max-height:65vh;
+ object-fit:contain;
+ background:#eee;
+}
+.detail-info{padding:15px}
+.detail-close{
+ float:right;
+ border:0;
+ background:none;
+ font-size:23px;
+}
+.empty{
+ padding:25px;
+ color:#888;
+ text-align:center;
+}
+@media(min-width:700px){
+ main{border-left:1px solid var(--linha);border-right:1px solid var(--linha)}
+}
 </style>
 </head>
+
 <body>
 
 <section id="login" class="login">
@@ -82,12 +330,14 @@ nav span{display:block;font-size:10px}
 </section>
 
 <div id="app" class="hidden">
+
  <header>
   <div class="logo">after</div>
   <div>♡　✉</div>
  </header>
 
  <main>
+
   <section id="feed" class="screen active">
    <div class="stories" id="stories"></div>
    <div id="feedPosts"></div>
@@ -109,6 +359,7 @@ nav span{display:block;font-size:10px}
    <div id="profileHead" class="profile-head"></div>
    <div id="profilePosts" class="profile-grid"></div>
   </section>
+
  </main>
 
  <nav>
@@ -117,13 +368,17 @@ nav span{display:block;font-size:10px}
   <button data-screen="notifications">♡<span>Atividade</span></button>
   <button data-screen="profile">○<span>Perfil</span></button>
  </nav>
+
 </div>
 
 <div id="chatWindow" class="chat">
  <div class="chat-head">
   <button id="backChat">‹</button>
-  <img class="avatar" id="chatAvatar">
-  <div><b id="chatName"></b><div class="muted" id="chatStatus"></div></div>
+  <img class="avatar" id="chatAvatar" alt="">
+  <div>
+   <b id="chatName"></b>
+   <div class="muted" id="chatStatus"></div>
+  </div>
  </div>
  <div id="chatMessages" class="chat-messages"></div>
  <div class="composer">
@@ -131,29 +386,36 @@ nav span{display:block;font-size:10px}
   <button id="sendMessage">Enviar</button>
  </div>
 </div>
-<!-- PARTE 2/3 — continue imediatamente após a Parte 1 -->
+
+<div id="postDetail" class="post-detail">
+ <div class="detail-box">
+  <div class="detail-info">
+   <button class="detail-close" id="closeDetail">×</button>
+   <b id="detailUser"></b>
+  </div>
+  <img id="detailImage" alt="">
+  <div class="detail-info">
+   <div id="detailCaption"></div>
+   <p id="detailLikes"></p>
+   <small id="detailDate" class="muted"></small>
+  </div>
+ </div>
+</div>
+
 <script>
-// CONFIGURAÇÃO DO SUPABASE
-// Substitua pelos dados do NOVO projeto After.
-const SUPABASE_URL = "COLE_A_URL_DO_PROJETO";
-const SUPABASE_ANON_KEY = "COLE_A_CHAVE_ANON_PUBLIC";
+// ==========================================
+// CONTAS
+// ==========================================
 
-const supabaseClient = window.supabase.createClient(
- SUPABASE_URL,
- SUPABASE_ANON_KEY
-);
-
-// Cada username usa um identificador interno fictício.
-// Nenhum jogador precisa informar um e-mail verdadeiro.
 const ACCOUNTS = [
- {name:"Kalel",user:"GeztMadz_lol",private:false,followers:347,following:281,posts:3},
- {name:"Isis",user:"Dreamy_isis",private:false,followers:64,following:82,posts:2},
- {name:"Ykaro",user:"_Ykro._.",private:true,followers:29,following:43,posts:0},
- {name:"Lisan",user:"F7ck_Ysf",private:false,followers:426,following:318,posts:2},
- {name:"Cristina",user:"CyberSwagg",private:true,followers:51,following:37,posts:0},
- {name:"Arman",user:"Armandzyy:p",private:true,followers:3,following:8,posts:0},
- {name:"Morgana",user:"Dop3_M0rgyz",private:true,followers:76,following:92,posts:0},
- {name:"Sol",user:"LilSolzy69",private:true,followers:88,following:63,posts:0}
+ {name:"Kalel",user:"GeztMadz_lol",pass:"18121999",private:false,followers:347,following:281},
+ {name:"Isis",user:"Dreamy_isis",pass:"Isis0000",private:false,followers:64,following:82},
+ {name:"Ykaro",user:"_Ykro._.",pass:"Ykaroykaro",private:true,followers:29,following:43},
+ {name:"Lisan",user:"F7ck_Ysf",pass:"Seth6660",private:false,followers:426,following:318},
+ {name:"Cristina",user:"CyberSwagg",pass:"Odeioporsenha",private:true,followers:51,following:37},
+ {name:"Arman",user:"Armandzyy:p",pass:"Hatsun3miku",private:true,followers:3,following:8},
+ {name:"Morgana",user:"Dop3_M0rgyz",pass:"Morramtodos",private:true,followers:76,following:92},
+ {name:"Sol",user:"LilSolzy69",pass:"Fodassejr",private:true,followers:88,following:63}
 ];
 
 const FRIENDS = {
@@ -173,7 +435,16 @@ const NPCS = [
  {name:"Vih",user:"Victornerdolinh",allowed:["Arman","Morgana"]}
 ];
 
-// FOTOS DOS PERSONAGENS
+const BAND_MEMBERS = [
+ "Silver Fox",
+ "Thunderbird",
+ "LapDog4"
+];
+
+// ==========================================
+// ARQUIVOS DE IMAGEM
+// ==========================================
+
 const PLAYER_PHOTOS = {
  Kalel:"fotos/personagens/Kalel_foto.jpg",
  Isis:"fotos/personagens/Isis_foto.jpg",
@@ -185,19 +456,20 @@ const PLAYER_PHOTOS = {
  Sol:"fotos/personagens/Sol_foto.jpg"
 };
 
-// 12 FOTOS ALEATÓRIAS DE PERFIL
 const PROFILE_PHOTOS = Array.from(
- {length:12},(_,i)=>`fotos/perfis/perfil${String(i+1).padStart(2,"0")}.jpg`
+ {length:12},
+ (_,i)=>`fotos/perfis/perfil${String(i+1).padStart(2,"0")}.jpg`
 );
 
-// 15 FOTOS ALEATÓRIAS DE PUBLICAÇÃO.
-// Você pode acrescentar até 18 arquivos.
 const RANDOM_POST_PHOTOS = Array.from(
- {length:15},(_,i)=>`fotos/publicacoes/post${String(i+1).padStart(2,"0")}.jpg`
+ {length:15},
+ (_,i)=>`fotos/publicacoes/post${String(i+1).padStart(2,"0")}.jpg`
 );
 
-// PUBLICAÇÕES DOS PERSONAGENS.
-// As fotos devem ser adicionadas nas pastas indicadas.
+// ==========================================
+// PUBLICAÇÕES DOS PERSONAGENS
+// ==========================================
+
 const PLAYER_POSTS = {
  Kalel:[
   {file:"fotos/personagens/Kalel_post01.jpg",caption:"mais uma noite pra guardar.",likes:50,date:"há 2 meses"},
@@ -211,21 +483,31 @@ const PLAYER_POSTS = {
  Lisan:[
   {file:"fotos/personagens/Lisan_post01.jpg",caption:"às vezes o silêncio diz tudo.",likes:67,date:"há 1 mês"},
   {file:"fotos/personagens/Lisan_post02.jpg",caption:"",likes:91,date:"há 6 meses"}
- ]
+ ],
+ Ykaro:[],
+ Cristina:[],
+ Arman:[],
+ Morgana:[],
+ Sol:[]
 };
 
-// CONTATOS NPC E EXEMPLOS DE CONVERSAS
-const NPC_MESSAGES = {
- PinkFluffyUnicorns:[
-  ["them","Compra pão"],
-  ["me","👍"]
- ]
-};
+// ==========================================
+// USUÁRIOS ALEATÓRIOS
+// ==========================================
 
 const RANDOM_USERS = [
- "lunar.archive","cafedamanha","m4r_de_lua","naofoihoje",
- "pixel.de.gente","chuvaemjulho","flor.de.asfalto","arquivo.vazio",
- "garotadotelhado","sunday.mp3","quasepoesia","neonazul"
+ "lunar.archive",
+ "cafedamanha",
+ "m4r_de_lua",
+ "naofoihoje",
+ "pixel.de.gente",
+ "chuvaemjulho",
+ "flor.de.asfalto",
+ "arquivo.vazio",
+ "garotadotelhado",
+ "sunday.mp3",
+ "quasepoesia",
+ "neonazul"
 ];
 
 const RANDOM_CAPTIONS = [
@@ -240,244 +522,403 @@ const RANDOM_CAPTIONS = [
  "por aqui, tudo igual."
 ];
 
+const NOTIFICATIONS = [
+ {user:"@mar_de_julho",text:"curtiu sua publicação.",date:"há 2 dias",read:true},
+ {user:"@pixel.de.gente",text:"começou a seguir você.",date:"há 4 dias",read:true},
+ {user:"@arquivo.vazio",text:"comentou na sua publicação.",date:"há 1 semana",read:true},
+ {user:"@lunar.archive",text:"mencionou você em um comentário.",date:"há 2 semanas",read:true},
+ {user:"@noite_sem_fim",text:"marcou você em uma publicação.",date:"agora",read:false}
+];
+
+// ==========================================
+// ESTADO
+// ==========================================
+
 let currentUser = null;
 let activeConversation = null;
 let randomFeed = [];
 
 const $ = id => document.getElementById(id);
-const shuffle = array => [...array].sort(()=>Math.random()-.5);
-const getAccount = name => ACCOUNTS.find(a=>a.name===name);
-const escapeHTML = text => String(text).replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
 
-function internalEmail(username){
- return username.toLowerCase()+"@after-rpg.invalid";
+function shuffle(array){
+ return [...array].sort(()=>Math.random()-.5);
 }
 
-async function login(){
- const username=$("loginUser").value.trim();
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
+
+// ==========================================
+// LOGIN
+// ==========================================
+
+function login(){
+ const username=$("loginUser").value.trim().toLowerCase();
  const password=$("loginPass").value;
- const account=ACCOUNTS.find(a=>a.user.toLowerCase()===username.toLowerCase());
+
+ const account=ACCOUNTS.find(a=>
+  a.user.toLowerCase()===username &&
+  a.pass===password
+ );
 
  if(!account){
   $("loginError").textContent="Usuário ou senha incorretos.";
   return;
  }
 
- const {data,error}=await supabaseClient.auth.signInWithPassword({
-  email:internalEmail(account.user),
-  password
- });
-
- if(error || !data.session){
-  $("loginError").textContent="Não foi possível entrar. Confira os dados.";
-  return;
- }
-
  currentUser=account;
+
+ $("loginError").textContent="";
  $("login").classList.add("hidden");
  $("app").classList.remove("hidden");
+
  initializeApp();
 }
 
 $("loginButton").addEventListener("click",login);
+
 $("loginPass").addEventListener("keydown",e=>{
  if(e.key==="Enter")login();
 });
 
+// ==========================================
 // STORIES
+// ==========================================
+
 function renderStories(){
  const users=shuffle(RANDOM_USERS).slice(0,10);
- $("stories").innerHTML=users.map((u,i)=>`
+
+ $("stories").innerHTML=users.map((user,i)=>`
   <div class="story">
-   <img src="${PROFILE_PHOTOS[i]}" alt="">
-   <div>@${u}</div>
+   <img src="${PROFILE_PHOTOS[i]}" alt=""
+    onerror="this.style.opacity='.2'">
+   <div>@${escapeHTML(user)}</div>
   </div>
  `).join("");
 }
 
-// FEED ALEATÓRIO
+// ==========================================
+// FEED
+// ==========================================
+
 function createFeed(){
- randomFeed=shuffle(RANDOM_POST_PHOTOS).slice(0,6).map(file=>({
+ randomFeed=shuffle(RANDOM_POST_PHOTOS).slice(0,6).map((file,i)=>({
   file,
   user:RANDOM_USERS[Math.floor(Math.random()*RANDOM_USERS.length)],
   caption:RANDOM_CAPTIONS[Math.floor(Math.random()*RANDOM_CAPTIONS.length)],
   likes:Math.floor(Math.random()*180)+5,
-  date:["há 2 dias","há 5 dias","há 2 semanas","há 1 mês","há 3 meses"][Math.floor(Math.random()*5)]
+  date:[
+   "há 2 dias",
+   "há 5 dias",
+   "há 2 semanas",
+   "há 1 mês",
+   "há 3 meses"
+  ][Math.floor(Math.random()*5)],
+  avatar:PROFILE_PHOTOS[i]
  }));
+
  renderFeed();
 }
 
 function renderFeed(){
- $("feedPosts").innerHTML=randomFeed.map((p,i)=>`
+ $("feedPosts").innerHTML=randomFeed.map(p=>`
   <article class="post">
    <div class="post-head">
-    <img class="avatar" src="${PROFILE_PHOTOS[i%12]}">
+    <img class="avatar" src="${p.avatar}" alt="">
     <div class="username">@${escapeHTML(p.user)}</div>
    </div>
    <img class="post-photo" src="${p.file}" alt="">
    <div class="post-actions">♡　○　↗</div>
    <div class="post-likes">${p.likes} curtidas</div>
-   <div class="post-caption"><b>@${escapeHTML(p.user)}</b> ${escapeHTML(p.caption)}</div>
+   <div class="post-caption">
+    <b>@${escapeHTML(p.user)}</b>
+    ${escapeHTML(p.caption)}
+   </div>
    <div class="post-date">${p.date}</div>
   </article>
  `).join("");
 }
 
-// PERFIL DO JOGADOR
+// ==========================================
+// PERFIL
+// ==========================================
+
 function renderProfile(){
  const posts=PLAYER_POSTS[currentUser.name]||[];
+
  $("profileHead").innerHTML=`
   <div class="profile-top">
    <img src="${PLAYER_PHOTOS[currentUser.name]}" alt="">
-   <div><b>@${escapeHTML(currentUser.user)}</b><div class="bio"></div></div>
+   <div>
+    <b>@${escapeHTML(currentUser.user)}</b>
+    <div class="bio"></div>
+   </div>
   </div>
+
   <div class="stats">
-   <div><b>${posts.length}</b><small>publicações</small></div>
-   <div><b>${currentUser.followers}</b><small>seguidores</small></div>
-   <div><b>${currentUser.following}</b><small>seguindo</small></div>
+   <div>
+    <b>${posts.length}</b>
+    <small>publicações</small>
+   </div>
+   <div>
+    <b>${currentUser.followers}</b>
+    <small>seguidores</small>
+   </div>
+   <div>
+    <b>${currentUser.following}</b>
+    <small>seguindo</small>
+   </div>
   </div>
  `;
- $("profilePosts").innerHTML=posts.map(p=>`
-  <img src="${p.file}" alt="" onclick="showPost('${p.file}','${escapeHTML(p.caption)}',${p.likes},'${p.date}')">
+
+ $("profilePosts").innerHTML=posts.map((p,i)=>`
+  <img src="${p.file}" alt=""
+   onclick="showPost(${i})">
  `).join("");
 }
 
-function showPost(file,caption,likes,date){
- alert(caption+"\n\n"+likes+" curtidas\n"+date);
+function showPost(index){
+ const posts=PLAYER_POSTS[currentUser.name]||[];
+ const post=posts[index];
+
+ if(!post)return;
+
+ $("detailUser").textContent="@"+currentUser.user;
+ $("detailImage").src=post.file;
+ $("detailCaption").textContent=post.caption;
+ $("detailLikes").textContent=post.likes+" curtidas";
+ $("detailDate").textContent=post.date;
+
+ $("postDetail").classList.add("open");
 }
-<!-- PARTE 3/3 — continue imediatamente após a Parte 2 -->
-// CONVERSAS E PERMISSÕES
+
+$("closeDetail").addEventListener("click",()=>{
+ $("postDetail").classList.remove("open");
+});
+
+$("postDetail").addEventListener("click",e=>{
+ if(e.target===$("postDetail")){
+  $("postDetail").classList.remove("open");
+ }
+});
+
+// ==========================================
+// CONVERSAS
+// ==========================================
+
 function getContacts(){
  const friendNames=FRIENDS[currentUser.name]||[];
- const contacts=ACCOUNTS.filter(a=>friendNames.includes(a.name)).map(a=>({
-  name:a.name,user:a.user,photo:PLAYER_PHOTOS[a.name],npc:false
- }));
 
- NPCS.filter(n=>n.allowed.includes(currentUser.name)).forEach(n=>{
-  contacts.push({name:n.name,user:n.user,photo:"",npc:true});
- });
+ const contacts=ACCOUNTS
+  .filter(a=>friendNames.includes(a.name))
+  .map(a=>({
+   name:a.name,
+   user:a.user,
+   photo:PLAYER_PHOTOS[a.name],
+   npc:false
+  }));
+
+ NPCS.filter(n=>n.allowed.includes(currentUser.name))
+  .forEach(n=>{
+   contacts.push({
+    name:n.name,
+    user:n.user,
+    photo:"",
+    npc:true
+   });
+  });
 
  if(["Kalel","Lisan"].includes(currentUser.name)){
-  contacts.push({name:"Banda",user:"grupo",photo:"",group:true});
+  contacts.push({
+   name:"Banda",
+   user:"grupo",
+   photo:"",
+   group:true
+  });
  }
+
  return contacts;
 }
 
 function renderChats(){
  const contacts=getContacts();
+
  $("chatList").innerHTML=contacts.map(c=>`
   <div class="row" onclick="openConversation('${c.user}')">
    <img src="${c.photo||""}" alt="">
    <div class="row-info">
     <b>${escapeHTML(c.user==="grupo"?"Banda":"@"+c.user)}</b>
-    <div class="muted">${c.npc?"":c.group?"Grupo": "Conversa"}</div>
+    <div class="muted">
+     ${c.npc?"":c.group?"Grupo":"Conversa"}
+    </div>
    </div>
   </div>
  `).join("");
+
+ if(!contacts.length){
+  $("chatList").innerHTML='<div class="empty">Nenhuma conversa disponível.</div>';
+ }
 }
 
-// PESQUISA: permite iniciar conversa com outros jogadores,
-// mesmo que eles não estejam na lista de amizades.
+// ==========================================
+// PESQUISAR JOGADORES
+// ==========================================
+
 $("searchPeople").addEventListener("input",e=>{
  const term=e.target.value.trim().replace(/^@/,"").toLowerCase();
- if(!term){$("searchResults").innerHTML="";return}
+
+ if(!term){
+  $("searchResults").innerHTML="";
+  return;
+ }
+
  const matches=ACCOUNTS.filter(a=>
-  a.name!==currentUser.name && a.user.toLowerCase().includes(term)
+  a.name!==currentUser.name &&
+  a.user.toLowerCase().includes(term)
  );
+
  $("searchResults").innerHTML=matches.map(a=>`
   <div class="row" onclick="openConversation('${a.user}')">
-   <img src="${PLAYER_PHOTOS[a.name]||""}" alt="">
+   <img src="${PLAYER_PHOTOS[a.name]}" alt="">
    <div class="row-info">
     <b>@${escapeHTML(a.user)}</b>
-    <div class="muted">${a.private?"Perfil privado":"Perfil público"}</div>
+    <div class="muted">
+     ${a.private?"Perfil privado":"Perfil público"}
+    </div>
    </div>
    <span>Mensagem</span>
   </div>
  `).join("");
+
+ if(!matches.length){
+  $("searchResults").innerHTML=
+   '<div class="empty">Nenhum usuário encontrado.</div>';
+ }
 });
 
-// Abre uma conversa.
-// O conteúdo real será carregado do banco de dados Supabase.
-async function openConversation(username){
+// ==========================================
+// ARMAZENAMENTO LOCAL DAS MENSAGENS
+// ==========================================
+
+function getStoredMessages(){
+ try{
+  return JSON.parse(localStorage.getItem("after_messages")||"{}");
+ }catch(e){
+  return {};
+ }
+}
+
+function saveStoredMessages(messages){
+ localStorage.setItem("after_messages",JSON.stringify(messages));
+}
+
+function getConversationKey(username){
+ const pair=[currentUser.user,username].sort();
+ return pair.join("__");
+}
+
+function openConversation(username){
  const account=ACCOUNTS.find(a=>a.user===username);
  const npc=NPCS.find(n=>n.user===username);
  const group=username==="grupo";
 
  if(!account&&!npc&&!group)return;
 
- activeConversation={username,account,npc,group};
- $("chatWindow").classList.add("open");
- $("chatName").textContent=group?"Banda":account?"@"+account.user:"@"+npc.user;
- $("chatAvatar").src=account?PLAYER_PHOTOS[account.name]:"";
- $("chatStatus").textContent=account?"":npc?"":"Grupo";
+ activeConversation={
+  username,
+  account,
+  npc,
+  group
+ };
 
- await loadMessages();
+ $("chatWindow").classList.add("open");
+
+ $("chatName").textContent=
+  group?"Banda":account?"@"+account.user:"@"+npc.user;
+
+ $("chatAvatar").src=
+  account?PLAYER_PHOTOS[account.name]:"";
+
+ $("chatStatus").textContent=
+  account?"":npc?"":"Grupo";
+
+ loadMessages();
 }
 
-async function loadMessages(){
+function loadMessages(){
+ const all=getStoredMessages();
+ const key=getConversationKey(activeConversation.username);
+ const messages=all[key]||[];
+
  $("chatMessages").innerHTML="";
- const {data,error}=await supabaseClient
-  .from("messages")
-  .select("*")
-  .eq("conversation_id",activeConversation.username)
-  .order("created_at",{ascending:true});
 
- if(error)return;
-
- (data||[]).forEach(m=>{
+ messages.forEach(message=>{
   const bubble=document.createElement("div");
-  bubble.className="bubble "+(m.sender===currentUser.user?"mine":"");
-  bubble.textContent=m.content;
+
+  bubble.className="bubble "+
+   (message.sender===currentUser.user?"mine":"");
+
+  bubble.textContent=message.content;
+
   $("chatMessages").appendChild(bubble);
  });
+
  $("chatMessages").scrollTop=$("chatMessages").scrollHeight;
 }
 
-async function sendMessage(){
- const text=$("messageText").value.trim();
- if(!text||!activeConversation)return;
+function sendMessage(){
+ const content=$("messageText").value.trim();
 
- // Mensagens para NPC são registradas, mas não geram resposta.
- const {error}=await supabaseClient.from("messages").insert({
-  conversation_id:activeConversation.username,
+ if(!content||!activeConversation)return;
+
+ const all=getStoredMessages();
+ const key=getConversationKey(activeConversation.username);
+
+ if(!all[key])all[key]=[];
+
+ all[key].push({
   sender:currentUser.user,
-  content:text
+  content,
+    date:new Date().toISOString()
  });
 
- if(error){
-  alert("Não foi possível enviar a mensagem.");
-  return;
- }
+ saveStoredMessages(all);
 
  $("messageText").value="";
- await loadMessages();
+
+ loadMessages();
 }
 
 $("sendMessage").addEventListener("click",sendMessage);
+
 $("messageText").addEventListener("keydown",e=>{
  if(e.key==="Enter")sendMessage();
 });
+
 $("backChat").addEventListener("click",()=>{
  $("chatWindow").classList.remove("open");
+ activeConversation=null;
 });
 
+// ==========================================
 // NOTIFICAÇÕES
-function renderNotifications(){
- const notifications=[
-  {user:"@mar_de_julho",text:"curtiu sua publicação.",date:"há 2 dias",read:true},
-  {user:"@pixel.de.gente",text:"começou a seguir você.",date:"há 4 dias",read:true},
-  {user:"@arquivo.vazio",text:"comentou na sua publicação.",date:"há 1 semana",read:true},
-  {user:"@lunar.archive",text:"mencionou você em um comentário.",date:"há 2 semanas",read:true},
-  {user:"@noite_sem_fim",text:"marcou você em uma publicação.",date:"agora",read:false}
- ];
+// ==========================================
 
- $("notificationList").innerHTML=notifications.map((n,i)=>`
+function renderNotifications(){
+ $("notificationList").innerHTML=NOTIFICATIONS.map((n,i)=>`
   <div class="row ${n.read?"":"unread"}">
    <img src="${PROFILE_PHOTOS[(i+3)%12]}" alt="">
    <div class="row-info">
-    <div><b>${n.user}</b> ${n.text}</div>
+    <div>
+     <b>${escapeHTML(n.user)}</b>
+     ${escapeHTML(n.text)}
+    </div>
     <div class="muted">${n.date}</div>
    </div>
    ${n.read?"":"●"}
@@ -485,33 +926,59 @@ function renderNotifications(){
  `).join("");
 }
 
+// ==========================================
 // NAVEGAÇÃO
+// ==========================================
+
 document.querySelectorAll("nav button").forEach(button=>{
  button.addEventListener("click",()=>{
-  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b===button));
-  document.querySelectorAll(".screen").forEach(s=>
-   s.classList.toggle("active",s.id===button.dataset.screen)
-  );
+  document.querySelectorAll("nav button").forEach(b=>{
+   b.classList.toggle("active",b===button);
+  });
+
+  document.querySelectorAll(".screen").forEach(screen=>{
+   screen.classList.toggle(
+    "active",
+    screen.id===button.dataset.screen
+   );
+  });
+
   $("chatWindow").classList.remove("open");
+  activeConversation=null;
  });
 });
 
-// ATUALIZAR FEED AO PUXAR PARA BAIXO
+// ==========================================
+// ATUALIZAÇÃO DO FEED AO PUXAR PARA BAIXO
+// ==========================================
+
 let touchStart=0;
+
 document.addEventListener("touchstart",e=>{
- if(window.scrollY===0)touchStart=e.touches[0].clientY;
+ if(window.scrollY===0){
+  touchStart=e.touches[0].clientY;
+ }
 },{passive:true});
 
 document.addEventListener("touchend",e=>{
  const distance=e.changedTouches[0].clientY-touchStart;
- if(touchStart&&distance>85&&$("feed").classList.contains("active")){
+
+ if(
+  touchStart &&
+  distance>85 &&
+  $("feed").classList.contains("active")
+ ){
   renderStories();
   createFeed();
  }
+
  touchStart=0;
 },{passive:true});
 
+// ==========================================
 // INICIALIZAÇÃO
+// ==========================================
+
 function initializeApp(){
  renderStories();
  createFeed();
