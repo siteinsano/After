@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -124,12 +125,15 @@ main{
  background:var(--lilas);
 }
 .username{font-weight:bold;font-size:13px}
-.post-photo{
+.post-photo,.post-video{
  width:100%;
  aspect-ratio:1/1;
  object-fit:cover;
  background:var(--lilas);
  display:block;
+}
+.post-video{
+ object-fit:contain;
 }
 .post-actions{padding:10px 13px;font-size:22px}
 .post-likes,.post-caption{padding:0 13px 6px;font-size:13px}
@@ -337,7 +341,6 @@ nav span{display:block;font-size:10px}
  </header>
 
  <main>
-
   <section id="feed" class="screen active">
    <div class="stories" id="stories"></div>
    <div id="feedPosts"></div>
@@ -359,7 +362,6 @@ nav span{display:block;font-size:10px}
    <div id="profileHead" class="profile-head"></div>
    <div id="profilePosts" class="profile-grid"></div>
   </section>
-
  </main>
 
  <nav>
@@ -368,7 +370,6 @@ nav span{display:block;font-size:10px}
   <button data-screen="notifications">♡<span>Atividade</span></button>
   <button data-screen="profile">○<span>Perfil</span></button>
  </nav>
-
 </div>
 
 <div id="chatWindow" class="chat">
@@ -435,14 +436,10 @@ const NPCS = [
  {name:"Vih",user:"Victornerdolinh",allowed:["Arman","Morgana"]}
 ];
 
-const BAND_MEMBERS = [
- "Silver Fox",
- "Thunderbird",
- "LapDog4"
-];
+const BAND_MEMBERS = ["Silver Fox","Thunderbird","LapDog4"];
 
 // ==========================================
-// ARQUIVOS DE IMAGEM
+// FOTOS DOS PERSONAGENS
 // ==========================================
 
 const PLAYER_PHOTOS = {
@@ -461,13 +458,38 @@ const PROFILE_PHOTOS = Array.from(
  (_,i)=>`fotos/perfis/perfil${String(i+1).padStart(2,"0")}.jpg`
 );
 
-const RANDOM_POST_PHOTOS = Array.from(
- {length:15},
- (_,i)=>`fotos/publicacoes/post${String(i+1).padStart(2,"0")}.jpg`
-);
+// ==========================================
+// PUBLICAÇÕES ALEATÓRIAS
+// 10 IMAGENS + 10 VÍDEOS
+// ==========================================
+
+const RANDOM_MEDIA = [
+ {type:"image",file:"fotos/publicacoes/post01.jpg"},
+ {type:"image",file:"fotos/publicacoes/post02.jpg"},
+ {type:"image",file:"fotos/publicacoes/post03.jpg"},
+ {type:"image",file:"fotos/publicacoes/post04.jpg"},
+ {type:"image",file:"fotos/publicacoes/post05.jpg"},
+ {type:"image",file:"fotos/publicacoes/post06.jpg"},
+ {type:"image",file:"fotos/publicacoes/post07.jpg"},
+ {type:"image",file:"fotos/publicacoes/post08.jpg"},
+ {type:"image",file:"fotos/publicacoes/post09.jpg"},
+ {type:"image",file:"fotos/publicacoes/post10.jpg"},
+
+ {type:"video",file:"fotos/publicacoes/video01.mp4"},
+ {type:"video",file:"fotos/publicacoes/video02.mp4"},
+ {type:"video",file:"fotos/publicacoes/video03.mp4"},
+ {type:"video",file:"fotos/publicacoes/video04.mp4"},
+ {type:"video",file:"fotos/publicacoes/video05.mp4"},
+ {type:"video",file:"fotos/publicacoes/video06.mp4"},
+ {type:"video",file:"fotos/publicacoes/video07.mp4"},
+ {type:"video",file:"fotos/publicacoes/video08.mp4"},
+ {type:"video",file:"fotos/publicacoes/video09.mp4"},
+ {type:"video",file:"fotos/publicacoes/video10.mp4"}
+];
 
 // ==========================================
 // PUBLICAÇÕES DOS PERSONAGENS
+// NÃO ALTERADAS
 // ==========================================
 
 const PLAYER_POSTS = {
@@ -492,7 +514,7 @@ const PLAYER_POSTS = {
 };
 
 // ==========================================
-// USUÁRIOS ALEATÓRIOS
+// USUÁRIOS E LEGENDAS ALEATÓRIAS
 // ==========================================
 
 const RANDOM_USERS = [
@@ -531,14 +553,19 @@ const NOTIFICATIONS = [
 ];
 
 // ==========================================
-// ESTADO
+// ESTADO E SESSÃO
 // ==========================================
 
-let currentUser = null;
-let activeConversation = null;
-let randomFeed = [];
+const savedUsername=localStorage.getItem("after_logged_user");
 
-const $ = id => document.getElementById(id);
+let currentUser=ACCOUNTS.find(
+ account=>account.user===savedUsername
+)||null;
+
+let activeConversation=null;
+let randomFeed=[];
+
+const $=id=>document.getElementById(id);
 
 function shuffle(array){
  return [...array].sort(()=>Math.random()-.5);
@@ -555,16 +582,26 @@ function escapeHTML(value){
 }
 
 // ==========================================
-// LOGIN
+// SESSÃO
 // ==========================================
+
+function showLoggedInApp(){
+ $("login").classList.add("hidden");
+ $("app").classList.remove("hidden");
+ initializeApp();
+}
+
+function showLogin(){
+ $("login").classList.remove("hidden");
+ $("app").classList.add("hidden");
+}
 
 function login(){
  const username=$("loginUser").value.trim().toLowerCase();
  const password=$("loginPass").value;
 
  const account=ACCOUNTS.find(a=>
-  a.user.toLowerCase()===username &&
-  a.pass===password
+  a.user.toLowerCase()===username&&a.pass===password
  );
 
  if(!account){
@@ -573,12 +610,12 @@ function login(){
  }
 
  currentUser=account;
+ localStorage.setItem("after_logged_user",account.user);
 
  $("loginError").textContent="";
- $("login").classList.add("hidden");
- $("app").classList.remove("hidden");
+ $("loginPass").value="";
 
- initializeApp();
+ showLoggedInApp();
 }
 
 $("loginButton").addEventListener("click",login);
@@ -604,12 +641,14 @@ function renderStories(){
 }
 
 // ==========================================
-// FEED
+// FEED ALEATÓRIO COM IMAGENS E VÍDEOS
 // ==========================================
 
 function createFeed(){
- randomFeed=shuffle(RANDOM_POST_PHOTOS).slice(0,6).map((file,i)=>({
-  file,
+
+ // Sorteia seis mídias diferentes entre as vinte.
+ randomFeed=shuffle(RANDOM_MEDIA).slice(0,6).map((media,i)=>({
+  ...media,
   user:RANDOM_USERS[Math.floor(Math.random()*RANDOM_USERS.length)],
   caption:RANDOM_CAPTIONS[Math.floor(Math.random()*RANDOM_CAPTIONS.length)],
   likes:Math.floor(Math.random()*180)+5,
@@ -627,22 +666,51 @@ function createFeed(){
 }
 
 function renderFeed(){
- $("feedPosts").innerHTML=randomFeed.map(p=>`
-  <article class="post">
-   <div class="post-head">
-    <img class="avatar" src="${p.avatar}" alt="">
-    <div class="username">@${escapeHTML(p.user)}</div>
-   </div>
-   <img class="post-photo" src="${p.file}" alt="">
-   <div class="post-actions">♡　○　↗</div>
-   <div class="post-likes">${p.likes} curtidas</div>
-   <div class="post-caption">
-    <b>@${escapeHTML(p.user)}</b>
-    ${escapeHTML(p.caption)}
-   </div>
-   <div class="post-date">${p.date}</div>
-  </article>
- `).join("");
+
+ $("feedPosts").innerHTML=randomFeed.map((p,i)=>{
+
+  // Se for vídeo, cria um player.
+  // Se for imagem, mantém a imagem normal.
+
+  const mediaHTML=p.type==="video"
+   ? `
+    <video
+     class="post-video"
+     controls
+     playsinline
+     preload="metadata"
+     src="${p.file}">
+     Seu navegador não conseguiu reproduzir este vídeo.
+    </video>
+   `
+   : `
+    <img
+     class="post-photo"
+     src="${p.file}"
+     alt="">
+   `;
+
+  return `
+   <article class="post">
+    <div class="post-head">
+     <img class="avatar" src="${p.avatar}" alt="">
+     <div class="username">@${escapeHTML(p.user)}</div>
+    </div>
+
+    ${mediaHTML}
+
+    <div class="post-actions">♡　○　↗</div>
+    <div class="post-likes">${p.likes} curtidas</div>
+
+    <div class="post-caption">
+     <b>@${escapeHTML(p.user)}</b>
+     ${escapeHTML(p.caption)}
+    </div>
+
+    <div class="post-date">${p.date}</div>
+   </article>
+  `;
+ }).join("");
 }
 
 // ==========================================
@@ -678,8 +746,7 @@ function renderProfile(){
  `;
 
  $("profilePosts").innerHTML=posts.map((p,i)=>`
-  <img src="${p.file}" alt=""
-   onclick="showPost(${i})">
+  <img src="${p.file}" alt="" onclick="showPost(${i})">
  `).join("");
 }
 
@@ -779,7 +846,7 @@ $("searchPeople").addEventListener("input",e=>{
  }
 
  const matches=ACCOUNTS.filter(a=>
-  a.name!==currentUser.name &&
+  a.name!==currentUser.name&&
   a.user.toLowerCase().includes(term)
  );
 
@@ -789,204 +856,4 @@ $("searchPeople").addEventListener("input",e=>{
    <div class="row-info">
     <b>@${escapeHTML(a.user)}</b>
     <div class="muted">
-     ${a.private?"Perfil privado":"Perfil público"}
-    </div>
-   </div>
-   <span>Mensagem</span>
-  </div>
- `).join("");
-
- if(!matches.length){
-  $("searchResults").innerHTML=
-   '<div class="empty">Nenhum usuário encontrado.</div>';
- }
-});
-
-// ==========================================
-// ARMAZENAMENTO LOCAL DAS MENSAGENS
-// ==========================================
-
-function getStoredMessages(){
- try{
-  return JSON.parse(localStorage.getItem("after_messages")||"{}");
- }catch(e){
-  return {};
- }
-}
-
-function saveStoredMessages(messages){
- localStorage.setItem("after_messages",JSON.stringify(messages));
-}
-
-function getConversationKey(username){
- const pair=[currentUser.user,username].sort();
- return pair.join("__");
-}
-
-function openConversation(username){
- const account=ACCOUNTS.find(a=>a.user===username);
- const npc=NPCS.find(n=>n.user===username);
- const group=username==="grupo";
-
- if(!account&&!npc&&!group)return;
-
- activeConversation={
-  username,
-  account,
-  npc,
-  group
- };
-
- $("chatWindow").classList.add("open");
-
- $("chatName").textContent=
-  group?"Banda":account?"@"+account.user:"@"+npc.user;
-
- $("chatAvatar").src=
-  account?PLAYER_PHOTOS[account.name]:"";
-
- $("chatStatus").textContent=
-  account?"":npc?"":"Grupo";
-
- loadMessages();
-}
-
-function loadMessages(){
- const all=getStoredMessages();
- const key=getConversationKey(activeConversation.username);
- const messages=all[key]||[];
-
- $("chatMessages").innerHTML="";
-
- messages.forEach(message=>{
-  const bubble=document.createElement("div");
-
-  bubble.className="bubble "+
-   (message.sender===currentUser.user?"mine":"");
-
-  bubble.textContent=message.content;
-
-  $("chatMessages").appendChild(bubble);
- });
-
- $("chatMessages").scrollTop=$("chatMessages").scrollHeight;
-}
-
-function sendMessage(){
- const content=$("messageText").value.trim();
-
- if(!content||!activeConversation)return;
-
- const all=getStoredMessages();
- const key=getConversationKey(activeConversation.username);
-
- if(!all[key])all[key]=[];
-
- all[key].push({
-  sender:currentUser.user,
-  content,
-    date:new Date().toISOString()
- });
-
- saveStoredMessages(all);
-
- $("messageText").value="";
-
- loadMessages();
-}
-
-$("sendMessage").addEventListener("click",sendMessage);
-
-$("messageText").addEventListener("keydown",e=>{
- if(e.key==="Enter")sendMessage();
-});
-
-$("backChat").addEventListener("click",()=>{
- $("chatWindow").classList.remove("open");
- activeConversation=null;
-});
-
-// ==========================================
-// NOTIFICAÇÕES
-// ==========================================
-
-function renderNotifications(){
- $("notificationList").innerHTML=NOTIFICATIONS.map((n,i)=>`
-  <div class="row ${n.read?"":"unread"}">
-   <img src="${PROFILE_PHOTOS[(i+3)%12]}" alt="">
-   <div class="row-info">
-    <div>
-     <b>${escapeHTML(n.user)}</b>
-     ${escapeHTML(n.text)}
-    </div>
-    <div class="muted">${n.date}</div>
-   </div>
-   ${n.read?"":"●"}
-  </div>
- `).join("");
-}
-
-// ==========================================
-// NAVEGAÇÃO
-// ==========================================
-
-document.querySelectorAll("nav button").forEach(button=>{
- button.addEventListener("click",()=>{
-  document.querySelectorAll("nav button").forEach(b=>{
-   b.classList.toggle("active",b===button);
-  });
-
-  document.querySelectorAll(".screen").forEach(screen=>{
-   screen.classList.toggle(
-    "active",
-    screen.id===button.dataset.screen
-   );
-  });
-
-  $("chatWindow").classList.remove("open");
-  activeConversation=null;
- });
-});
-
-// ==========================================
-// ATUALIZAÇÃO DO FEED AO PUXAR PARA BAIXO
-// ==========================================
-
-let touchStart=0;
-
-document.addEventListener("touchstart",e=>{
- if(window.scrollY===0){
-  touchStart=e.touches[0].clientY;
- }
-},{passive:true});
-
-document.addEventListener("touchend",e=>{
- const distance=e.changedTouches[0].clientY-touchStart;
-
- if(
-  touchStart &&
-  distance>85 &&
-  $("feed").classList.contains("active")
- ){
-  renderStories();
-  createFeed();
- }
-
- touchStart=0;
-},{passive:true});
-
-// ==========================================
-// INICIALIZAÇÃO
-// ==========================================
-
-function initializeApp(){
- renderStories();
- createFeed();
- renderChats();
- renderNotifications();
- renderProfile();
-}
-
-</script>
-</body>
-</html>
+     ${a.private?"Perfil privado":"Perfil
