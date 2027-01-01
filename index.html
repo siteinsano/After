@@ -428,6 +428,7 @@ function escapeHTML(value){
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
+</script>
 <script>
 function showLoggedInApp(){
  $("login").classList.add("hidden");
@@ -768,6 +769,7 @@ $("backChat").addEventListener("click",()=>{
  activeConversation=null;
  renderChats();
 });
+</script>
 <script>
 function renderNotifications(){
  $("notificationList").innerHTML=NOTIFICATIONS.map((n,i)=>`
